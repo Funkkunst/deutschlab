@@ -819,12 +819,12 @@
   const LEARN_VIDEOS = [
     {
       id: "dass-dass",
-      ready: false,
+      ready: true,
       no: "01",
       title: "Das oder dass?",
       kicker: "Rechtschreibung",
-      desc: "Die Ersatzprobe in 102 Sekunden.",
-      duration: "1:42",
+      desc: "Die Ersatzprobe in 103 Sekunden.",
+      duration: "1:43",
       topic: "dass-das",
       topicHref: "#/dass-das",
       tone: "blue",
@@ -1001,7 +1001,7 @@
         '<section class="section video-section">' +
           '<div class="section-head">' +
             "<div><span class=\"eyebrow\">04 · Lernvideos</span><h2>In 90 Sekunden weiter.</h2>" +
-            "<p>Drei kurze Folgen mit echter Stimme: ansehen, verstehen, direkt danach üben. Insgesamt über fünf Minuten Deutschunterricht.</p></div>" +
+            "<p>Drei kurze Folgen mit echter Stimme: Folge 01 ist online, die nächsten beiden folgen. Ansehen, verstehen, direkt danach üben.</p></div>" +
             '<a class="link" href="#/videos">Alle Videos →</a>' +
           "</div>" +
           '<div class="video-grid">' + LEARN_VIDEOS.map(videoTileHTML).join("") + "</div>" +
@@ -1639,7 +1639,7 @@
           '<span class="eyebrow">04 · Lernvideos</span>' +
           "<h1>Lernvideos, die <span class=\"grad\">sitzen.</span></h1>" +
           "<p>Drei kurze Folgen im 16:9-Format, mit deutscher ElevenLabs-Stimme und klaren Beispielen. Zusammen über fünf Minuten – und zu jeder Folge gibt es direkt die passenden Übungen.</p>" +
-          '<span class="video-flag"><span class="dot"></span> 3 Folgen · ca. 5:30 · Premiere folgt</span>' +
+          '<span class="video-flag"><span class="dot"></span> Folge 01 online · 02–03 folgen</span>' +
         "</div>" +
         '<div class="video-column">' + entries + "</div>" +
       "</div>"
