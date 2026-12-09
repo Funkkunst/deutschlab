@@ -181,6 +181,9 @@ PAGES.forEach((p, i) => {
 });
 
 fs.writeFileSync(MANIFEST, JSON.stringify(slugs, null, 2) + "\n");
-fs.writeFileSync(path.join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [BASE].concat(slugs.map((s) => BASE + s + "/")).map((u) => "  <url><loc>" + u + "</loc><lastmod>" + TODAY + "</lastmod></url>").join("\n") + "\n</urlset>\n");
+// Einträge anderer Generatoren (arbeitsblaetter.mjs) bleiben erhalten
+const SITEMAP = path.join(ROOT, "sitemap.xml");
+const extra = ((fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "").match(/<url>[\s\S]*?<\/url>/g) || []).filter((u) => u.includes("/arbeitsblaetter/"));
+fs.writeFileSync(SITEMAP, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  [BASE].concat(slugs.map((s) => BASE + s + "/")).map((u) => "  <url><loc>" + u + "</loc><lastmod>" + TODAY + "</lastmod></url>").concat(extra.map((u) => "  " + u)).join("\n") + "\n</urlset>\n");
 console.log("fertig:", PAGES.length, "Seiten, sitemap.xml aktualisiert");
