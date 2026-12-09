@@ -164,27 +164,44 @@ window.SFX = (function () {
     return pattern.length * beat * 1000;
   }
 
-  /* Deutsche Sprachausgabe (Browser-Stimme, kostenlos) */
+  /* Deutsche Sprachausgabe (Browser-Stimme, kostenlos)
+     Nur Stimmen, die direkt auf dem Gerät laufen (localService). Online-Stimmen –
+     etwa „Google Deutsch“ in Chrome – würden den Text an einen Server schicken.
+     Gibt es keine deutsche Gerätestimme, bleibt das Vorlesen stumm. */
+  function localGermanVoice() {
+    const de = window.speechSynthesis.getVoices().filter(function (v) { return /^de(-|_)/i.test(v.lang) && v.localService; });
+    return de.find(function (v) { return /anna|petra|markus|hedda|katja|stefan|google/i.test(v.name); }) || de[0] || null;
+  }
+
   function speak(text) {
     if (!("speechSynthesis" in window)) return false;
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "de-DE";
-      u.rate = 0.94;
-      u.pitch = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const de = voices.filter(function (v) { return /^de(-|_)/i.test(v.lang); });
-      if (de.length) {
-        const preferred = de.find(function (v) { return /google|anna|petra|markus|conrad/i.test(v.name); });
-        u.voice = preferred || de[0];
-      }
-      window.speechSynthesis.speak(u);
+      const go = function () {
+        const voice = localGermanVoice();
+        if (!voice) return false;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "de-DE";
+        u.rate = 0.94;
+        u.pitch = 1;
+        u.voice = voice;
+        window.speechSynthesis.speak(u);
+        return true;
+      };
+      if (window.speechSynthesis.getVoices().length) return go();
+      // Manche Browser laden die Stimmen erst nach – dann einmal darauf warten
+      window.speechSynthesis.addEventListener("voiceschanged", function once() {
+        window.speechSynthesis.removeEventListener("voiceschanged", once);
+        go();
+      });
       return true;
     } catch (e) {
       return false;
     }
   }
+
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); // vorladen
+  } catch (e) {} }
 
   function stopSpeak() {
     if ("speechSynthesis" in window) {
