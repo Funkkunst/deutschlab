@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://deutschlab.funkkunst.de/</loc>
-    <lastmod>2026-12-09</lastmod>
-  </url>
+  <url><loc>https://deutschlab.funkkunst.de/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://deutschlab.funkkunst.de/das-dass/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://deutschlab.funkkunst.de/zeiten/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://deutschlab.funkkunst.de/gedichte/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://deutschlab.funkkunst.de/videos/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
