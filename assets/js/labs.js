@@ -16,6 +16,9 @@
     { id: "englisch", name: "EnglischLab", mark: "En", color: "#e0356b", url: "https://englischlab.funkkunst.de/", tagline: "Grammar, Vocabulary, Writing", live: false }
   ];
 
+  // Startseite des Netzwerks mit allen Labs
+  const HUB = { name: "UnterrichtsLab", url: "https://unterrichtslab.funkkunst.de/", devPort: 5506 };
+
   const current = (document.body && document.body.getAttribute("data-lab")) || "";
 
   function hrefFor(lab) {
@@ -53,6 +56,13 @@
     ".lab-tag{flex-shrink:0;padding:4px 8px;border-radius:999px;font:800 8px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:var(--ink)}",
     ".lab-tag.soon{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}",
     ".lab-tag.here{background:var(--ink);color:var(--lime)}",
+    ".lab-menu-hub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;font:700 12.5px/1.2 var(--sans);transition:background .15s}",
+    ".lab-menu-hub b{color:var(--lime);font-weight:700}",
+    ".lab-menu-hub:hover{background:var(--lab-accent,var(--ink))}",
+    ".lab-menu-hub i{font-style:normal;font-size:15px;line-height:1}",
+    "a.lab-net-label{transition:color .15s}",
+    "a.lab-net-label:hover{color:var(--lime)}",
+    ".lab-net.on-light a.lab-net-label:hover{color:var(--ink)}",
     ".lab-menu-foot{margin-top:6px;padding:9px 8px 4px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45;color:var(--muted)}",
     ".lab-net{border-top:1px solid rgba(255,255,255,.1)}",
     ".lab-net-inner{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}",
@@ -114,6 +124,7 @@
       '<div class="lab-menu" id="labMenu" role="menu" aria-label="Lab-Netzwerk">' +
         '<div class="lab-menu-head"><b>Lab-Netzwerk</b><span>' + LABS.filter(function (l) { return l.live; }).length + " live · " + LABS.filter(function (l) { return !l.live; }).length + " bald</span></div>" +
         LABS.map(itemHtml).join("") +
+        '<a class="lab-menu-hub" href="' + hrefFor(HUB) + '"><span>Alle Labs auf <b>UnterrichtsLab</b></span><i aria-hidden="true">→</i></a>' +
         '<div class="lab-menu-foot">Gleiches Prinzip in jedem Fach: kostenlos, ohne Anmeldung, läuft komplett im Browser.</div>' +
       "</div>";
     actions.insertBefore(wrap, actions.firstChild);
@@ -144,7 +155,7 @@
     row.className = "lab-net" + (hasLightText(footer) ? "" : " on-light");
     row.innerHTML =
       '<div class="container lab-net-inner">' +
-        '<span class="lab-net-label">Lab-Netzwerk</span>' +
+        '<a class="lab-net-label" href="' + hrefFor(HUB) + '" title="Alle Labs auf UnterrichtsLab">Lab-Netzwerk ↗</a>' +
         '<div class="lab-net-list">' +
           LABS.map(function (l) {
             const here = l.id === current;
@@ -164,7 +175,7 @@
     buildFooter();
   }
 
-  window.LabNet = { labs: LABS, current: current, hrefFor: hrefFor };
+  window.LabNet = { labs: LABS, hub: HUB, current: current, hrefFor: hrefFor };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
