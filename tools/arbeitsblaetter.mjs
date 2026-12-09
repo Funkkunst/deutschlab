@@ -27,6 +27,7 @@ const HOST = fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim();
 const BASE = "https://" + HOST + "/";
 const OUT = path.join(ROOT, "arbeitsblaetter");
 const NO_PDF = process.argv.includes("--ohne-pdf");
+const LEGAL = '<a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a>';
 
 const INFO = {
   chemie: { name: "ChemieLab", fach: "Chemie", mark: "Ch", color: "#0e7a57", klasse: "Klasse 9" },
@@ -541,7 +542,7 @@ function sheetHtml(s, idx, all) {
     '<main class="sheet">\n<div class="aufgaben">' + head("Arbeitsblatt" + (INFO.klasse ? " · " + INFO.klasse : "")) +
     "<h1>" + s.title + "</h1>" + (s.intro ? '<p class="intro">' + s.intro + "</p>" : "") + (s.merke ? '<div class="merke"><b>Merke:</b> ' + s.merke + "</div>" : "") + tasksHtml + "</div>\n" +
     '<div class="loesungen"><div class="brand"><i>' + INFO.mark + "</i><div>" + INFO.name + "<small>Lösungen</small></div></div><h1 class=\"sol-head\">Lösungen: " + s.title + "</h1>" + solHtml + "</div>\n" +
-    '<div class="foot">' + INFO.name + " · " + HOST + "/arbeitsblaetter/" + s.slug + "/ · frei für den Unterricht: kopieren und weitergeben erlaubt</div>\n</main>\n" +
+    '<div class="foot">' + INFO.name + " · " + HOST + "/arbeitsblaetter/" + s.slug + "/ · frei für den Unterricht: kopieren und weitergeben erlaubt · " + LEGAL + "</div>\n</main>\n" +
     "<script>\n(function(){var h=document.documentElement,b=document.getElementById('sol');" +
     "if(/[?&]pdf=loesungen/.test(location.search))h.classList.add('nur-loesungen');" +
     "b.addEventListener('click',function(){var on=h.classList.toggle('zeige');b.textContent=on?'Lösungen ausblenden':'Lösungen einblenden';b.setAttribute('aria-pressed',on);});})();\n</script>\n</body>\n</html>\n";
@@ -566,12 +567,13 @@ function overviewHtml(sheets) {
 .acts .b{display:inline-flex;align-items:center;height:38px;padding:0 15px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:600 13.5px/1 "Inter",sans-serif}
 .acts .b.primary{background:var(--ink);color:#fff}.acts .b:hover{border-color:var(--c);color:var(--c)}.acts .b.primary:hover{background:var(--c);color:#fff}
 .note{margin-top:26px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.legal{margin-top:28px;font-size:13.5px;color:var(--muted)}.legal a{color:inherit}
 </style>\n</head>\n<body>\n` +
     '<nav class="bar"><a class="home" href="/"><i>' + INFO.mark + "</i>" + INFO.name + '</a><a class="b" href="/">Zum Lab</a><a class="b" href="https://unterrichtslab.funkkunst.de/">Alle Labs</a></nav>\n' +
     '<main class="wrap"><div class="hero"><h1>Arbeitsblätter ' + INFO.fach + "</h1><p>" + sheets.length + " Arbeitsblätter" + (INFO.klasse ? " für " + INFO.klasse : "") + " – passend zu den Themen im " + INFO.name +
     ". Jedes Blatt gibt es zum Ausdrucken, als PDF und mit Lösungen zum Ein- und Ausblenden.</p></div>\n" +
     '<div class="cards">' + sheets.map(card).join("\n") + "</div>\n" +
-    '<p class="note"><b>Frei für den Unterricht:</b> Drucken, kopieren und an die Klasse weitergeben ist ausdrücklich erlaubt. Die Aufgaben passen zu den Erklärungen und Übungen im ' + INFO.name + ".</p></main>\n</body>\n</html>\n";
+    '<p class="note"><b>Frei für den Unterricht:</b> Drucken, kopieren und an die Klasse weitergeben ist ausdrücklich erlaubt. Die Aufgaben passen zu den Erklärungen und Übungen im ' + INFO.name + '.</p>\n<p class="legal">' + LEGAL + "</p></main>\n</body>\n</html>\n";
 }
 
 /* ---------- PDF über einen kurzen lokalen Server ---------- */
@@ -610,7 +612,8 @@ function updateSitemap(urls) {
 
 /* ---------- Los ---------- */
 const sheets = { chemie: sheetsChemie, mathe: sheetsMathe, deutsch: sheetsDeutsch }[LAB]();
-fs.rmSync(OUT, { recursive: true, force: true });
+// mit --ohne-pdf bleiben vorhandene PDFs liegen (nur die HTML-Seiten werden neu geschrieben)
+if (!NO_PDF) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 sheets.forEach((s, i) => {
   fs.mkdirSync(path.join(OUT, s.slug), { recursive: true });
