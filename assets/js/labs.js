@@ -11,7 +11,7 @@
   const LABS = [
     { id: "deutsch", name: "DeutschLab", mark: "Ü", color: "#2b46f5", url: "https://deutschlab.funkkunst.de/", devPort: 5501, tagline: "das/dass, Zeiten, Gedichte", live: true },
     { id: "mathe", name: "MatheLab", mark: "π", color: "#6b3ff2", url: "https://mathelab.funkkunst.de/", devPort: 5502, tagline: "Klasse 9: Wurzeln, Parabeln, Pythagoras", live: true },
-    { id: "chemie", name: "ChemieLab", mark: "Ch", color: "#0e9f6e", url: "https://chemielab.funkkunst.de/", tagline: "Atome, Reaktionen, Periodensystem", live: false },
+    { id: "chemie", name: "ChemieLab", mark: "Ch", color: "#0e7a57", url: "https://chemielab.funkkunst.de/", devPort: 5504, tagline: "Klasse 9: Atombau, Redox, Säuren & Basen", live: true },
     { id: "physik", name: "PhysikLab", mark: "Ph", color: "#f2711c", url: "https://physiklab.funkkunst.de/", tagline: "Mechanik, Strom, Optik", live: false },
     { id: "englisch", name: "EnglischLab", mark: "En", color: "#e0356b", url: "https://englischlab.funkkunst.de/", tagline: "Grammar, Vocabulary, Writing", live: false }
   ];
@@ -34,7 +34,7 @@
     ".lab-switch{position:relative;height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:700 11px/1 var(--sans);letter-spacing:.02em;color:var(--ink-2);transition:border-color .15s,color .15s,background .15s}",
     ".lab-switch:hover,.lab-switch[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}",
     ".lab-switch .ls-grid{display:grid;grid-template-columns:repeat(2,6px);gap:2px}",
-    ".lab-switch .ls-grid i{width:6px;height:6px;border-radius:2px;background:var(--line-strong)}",
+    ".lab-switch .ls-grid i{width:6px;height:6px;border-radius:2px;background:var(--line-strong,#ceccc0)}",
     ".lab-switch .ls-grid i.on{background:var(--lab-accent,var(--blue))}",
     ".lab-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:min(360px,calc(100vw - 24px));padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 30px 70px -24px rgba(17,18,11,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.18s var(--ease)}",
     ".lab-menu.open{opacity:1;transform:none;pointer-events:auto}",
@@ -63,6 +63,11 @@
     ".lab-chip i{width:20px;height:20px;display:grid;place-items:center;border-radius:7px;color:#fff;font:700 10px/1 var(--display);font-style:normal}",
     ".lab-chip.soon{opacity:.45}",
     ".lab-chip.here{background:rgba(255,255,255,.08)}",
+    ".lab-net.on-light{border-top-color:rgba(17,18,11,.1)}",
+    ".lab-net.on-light .lab-net-label{color:var(--muted)}",
+    ".lab-net.on-light .lab-chip{border-color:rgba(17,18,11,.14);color:var(--ink-2)}",
+    ".lab-net.on-light a.lab-chip:hover{border-color:var(--ink);color:var(--ink)}",
+    ".lab-net.on-light .lab-chip.here{background:rgba(17,18,11,.05)}",
     "@media (max-width:640px){.lab-switch{height:34px;width:34px;padding:0;justify-content:center}.lab-switch .ls-text{display:none}}"
   ].join("\n");
 
@@ -72,6 +77,13 @@
     st.id = "lab-net-css";
     st.textContent = CSS;
     document.head.appendChild(st);
+  }
+
+  /* Heller Footer (dunkle Schrift) oder dunkler Footer (helle Schrift)? */
+  function hasLightText(el) {
+    const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g);
+    if (!m) return true;
+    return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255 > 0.5;
   }
 
   function itemHtml(l) {
@@ -129,7 +141,7 @@
     if (!footer || footer.querySelector(".lab-net")) return;
     const note = footer.querySelector(".footer-note");
     const row = document.createElement("div");
-    row.className = "lab-net";
+    row.className = "lab-net" + (hasLightText(footer) ? "" : " on-light");
     row.innerHTML =
       '<div class="container lab-net-inner">' +
         '<span class="lab-net-label">Lab-Netzwerk</span>' +
