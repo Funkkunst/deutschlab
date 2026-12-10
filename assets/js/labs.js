@@ -15,7 +15,7 @@
     { id: "geschichte", name: "GeschichteLab", mark: "G", color: "#8c2f39", url: "https://geschichtelab.funkkunst.de/", devPort: 5505, tagline: "Klasse 9: Revolution, Kaiserreich, Weltkrieg", live: true },
     { id: "ethik", name: "EthikLab", mark: "φ", color: "#2f6b5e", url: "https://ethiklab.funkkunst.de/", devPort: 5507, tagline: "Klasse 9: Glück, Würde, Gerechtigkeit, KI", live: true },
     { id: "physik", name: "PhysikLab", mark: "Ph", color: "#f2711c", url: "https://physiklab.funkkunst.de/", devPort: 5503, tagline: "Mechanik, Strom, Optik, Wärme", live: true },
-    { id: "bio", name: "BioLab", mark: "Bi", color: "#2f8f4e", url: "https://biolab.funkkunst.de/", devPort: 5509, tagline: "Klasse 9: Zelle, Genetik, Evolution, Immunbiologie", live: false },
+    { id: "bio", name: "BioLab", mark: "Bi", color: "#2f8f4e", url: "https://biolab.funkkunst.de/", devPort: 5509, tagline: "Klasse 9: Zelle, Genetik, Evolution, Immunbiologie", live: true },
     { id: "englisch", name: "EnglischLab", mark: "En", color: "#c42452", url: "https://englischlab.funkkunst.de/", devPort: 5508, tagline: "Klasse 9: Grammar, Skills, Vocabulary", live: true },
     { id: "powi", name: "PoWiLab", mark: "Pw", color: "#1d4e89", url: "https://powilab.funkkunst.de/", devPort: 5510, tagline: "Klasse 9: Demokratie, Markt, Europa", live: true }
   ];
