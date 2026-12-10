@@ -15,7 +15,9 @@
     { id: "geschichte", name: "GeschichteLab", mark: "G", color: "#8c2f39", url: "https://geschichtelab.funkkunst.de/", devPort: 5505, tagline: "Klasse 9: Revolution, Kaiserreich, Weltkrieg", live: true },
     { id: "ethik", name: "EthikLab", mark: "φ", color: "#2f6b5e", url: "https://ethiklab.funkkunst.de/", devPort: 5507, tagline: "Klasse 9: Glück, Würde, Gerechtigkeit, KI", live: true },
     { id: "physik", name: "PhysikLab", mark: "Ph", color: "#f2711c", url: "https://physiklab.funkkunst.de/", devPort: 5503, tagline: "Mechanik, Strom, Optik, Wärme", live: true },
-    { id: "englisch", name: "EnglischLab", mark: "En", color: "#c42452", url: "https://englischlab.funkkunst.de/", devPort: 5508, tagline: "Klasse 9: Grammar, Skills, Vocabulary", live: true }
+    { id: "bio", name: "BioLab", mark: "Bi", color: "#2f8f4e", url: "https://biolab.funkkunst.de/", devPort: 5509, tagline: "Klasse 9: Zelle, Genetik, Evolution, Immunbiologie", live: false },
+    { id: "englisch", name: "EnglischLab", mark: "En", color: "#c42452", url: "https://englischlab.funkkunst.de/", devPort: 5508, tagline: "Klasse 9: Grammar, Skills, Vocabulary", live: true },
+    { id: "powi", name: "PoWiLab", mark: "Pw", color: "#1d4e89", url: "https://powilab.funkkunst.de/", devPort: 5510, tagline: "Klasse 9: Demokratie, Markt, Europa", live: true }
   ];
 
   // Startseite des Netzwerks mit allen Labs
@@ -38,7 +40,7 @@
   const CSS = [
     ".lab-switch{position:relative;height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:700 11px/1 var(--sans);letter-spacing:.02em;color:var(--ink-2);transition:border-color .15s,color .15s,background .15s}",
     ".lab-switch:hover,.lab-switch[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}",
-    ".lab-switch .ls-grid{display:grid;grid-template-columns:repeat(4,6px);gap:2px}",
+    ".lab-switch .ls-grid{display:grid;grid-template-columns:repeat(3,6px);gap:2px}",
     ".lab-switch .ls-grid i{width:6px;height:6px;border-radius:2px;background:var(--line-strong,#ceccc0)}",
     ".lab-switch .ls-grid i.on{background:var(--lab-accent,var(--blue))}",
     ".lab-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:min(360px,calc(100vw - 24px));padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 30px 70px -24px rgba(17,18,11,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.18s var(--ease)}",
@@ -120,7 +122,7 @@
     wrap.style.position = "relative";
     wrap.innerHTML =
       '<button class="lab-switch" id="labSwitch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="labMenu" title="Labs" aria-label="Labs">' +
-        '<span class="ls-grid" aria-hidden="true">' + LABS.slice(0, 8).map(function (l) { return "<i" + (l.id === current ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" +
+        '<span class="ls-grid" aria-hidden="true">' + LABS.slice(0, 9).map(function (l) { return "<i" + (l.id === current ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" +
         '<span class="ls-text">Labs</span>' +
       "</button>" +
       '<div class="lab-menu" id="labMenu" role="group" aria-label="Lab-Netzwerk">' +
